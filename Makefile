@@ -10,7 +10,7 @@ up:
 	@docker run \
 		--env-file .env \
 		--name kodi-rdp \
-		--rm \
+		--restart unless-stopped \
 		-d \
         -p 127.0.0.1:$(RDP_PORT):3389 \
         -v ./storage/kodi/:/var/kodi-rdp/.kodi/ \

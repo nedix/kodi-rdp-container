@@ -51,8 +51,7 @@ docker run \
     --name kodi-rdp \
     --pull always \
     --restart unless-stopped \
-    --rm \
-    -e PASSWORD_HASH="foo" \
+    -e PASSWORD_HASH='foo' \
     -e USERNAME="bar" \
     -p 127.0.0.1:3389:3389 \
     nedix/kodi-rdp
