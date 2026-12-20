@@ -4,7 +4,7 @@ ARG PULSEAUDIO_VERSION=17.0
 ARG S6_OVERLAY_VERSION=3.2.3.2
 ARG XORGXRDP_VERSION=0.10.5
 ARG XRDP_VERSION=0.10.7
-ARG XORG_SERVER_VERSION=21.1.26
+ARG XORG_SERVER_VERSION=26.1.0
 
 FROM ghcr.io/nedix/fedora-base-container:${FEDORA_VERSION} AS base
 
@@ -108,7 +108,6 @@ RUN curl -fsSL "https://gitlab.freedesktop.org/xorg/xserver/-/archive/xorg-serve
         -Dlisten_unix=true \
         -Dmodule_dir=/usr/lib64/xorg/modules \
         -Dpciaccess=true \
-        -Dsecure-rpc=false \
         -Dsuid_wrapper=true \
         -Dsystemd_logind=false \
         -Dudev=true \
