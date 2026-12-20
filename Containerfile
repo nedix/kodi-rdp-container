@@ -108,7 +108,6 @@ RUN curl -fsSL "https://gitlab.freedesktop.org/xorg/xserver/-/archive/xorg-serve
         -Dlisten_unix=true \
         -Dmodule_dir=/usr/lib64/xorg/modules \
         -Dpciaccess=true \
-        -Dsecure-rpc=false \
         -Dsuid_wrapper=true \
         -Dsystemd_logind=false \
         -Dudev=true \
