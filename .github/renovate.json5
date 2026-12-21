@@ -4,12 +4,12 @@
   ],
   customManagers: [
     {
-      depNameTemplate: "Fedora",
+      depNameTemplate: "Debian",
       fileMatch: ["^Containerfile$"],
-      matchStrings: ["ARG FEDORA_VERSION=(?<currentValue>.*?)\\n"],
+      matchStrings: ["ARG DEBIAN_VERSION=(?<currentValue>.*?)\\n"],
       datasourceTemplate: "docker",
-      packageNameTemplate: "nedix/fedora-base-container",
-      registryUrlTemplate: "https://ghcr.io",
+      packageNameTemplate: "debian",
+      versioningTemplate: "debian",
     },
     {
       depNameTemplate: "pulseaudio",
@@ -56,9 +56,9 @@
   ],
   packageRules: [
     {
-      description: "Custom versioning for Fedora",
-      matchPackageNames: ["nedix/fedora-base-container"],
-      versioning: "regex:^(?<major>\\d+)$"
+      description: "Custom versioning for Debian",
+      matchPackageNames: ["debian"],
+      extractVersion: "^(?<version>[a-z]+)$",
     },
     {
       description: "Custom versioning for pulseaudio",
