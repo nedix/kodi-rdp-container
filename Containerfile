@@ -185,7 +185,7 @@ RUN export CFLAGS="-O2 -g1" CPPFLAGS="-O2 -g1" CXXFLAGS="-O2 -g1" \
         --enable-rfxcodec \
         --enable-tjpeg \
         --enable-vsock \
-    && make -j $(( $(nproc) + 1 )) \
+    && make -j $(nproc) \
     && make DESTDIR="${PWD}/output" install
 
 FROM build-base AS xorgxrdp
@@ -224,7 +224,7 @@ RUN wget -qO- "https://github.com/neutrinolabs/xorgxrdp/tarball/v${XORGXRDP_VERS
         --prefix=/usr \
         --sysconfdir=/etc \
         --enable-glamor \
-    && make -j $(( $(nproc) + 1 )) \
+    && make -j $(nproc) \
     && make DESTDIR="${PWD}/output" install \
     && sed -E \
         -e "s|^(Section \"Module\")$|\1\n    Load \"glamoregl\"|" \
@@ -297,7 +297,7 @@ RUN wget -qO- "https://github.com/neutrinolabs/pulseaudio-module-xrdp/tarball/v$
         --mandir=/usr/share/man \
         --prefix=/usr \
         --sysconfdir=/etc \
-    && make -j $(( $(nproc) + 1 )) \
+    && make -j $(nproc) \
     && make DESTDIR="${PWD}/output" install
 
 FROM base
