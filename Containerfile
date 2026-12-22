@@ -10,7 +10,7 @@ FROM debian:${DEBIAN_VERSION}-slim AS base
 
 ARG S6_OVERLAY_VERSION
 
-RUN apt update -y \
+RUN apt update \
     && apt install -y --no-install-recommends \
         ca-certificates \
         tar \
@@ -33,7 +33,7 @@ RUN apt update -y \
 
 FROM base AS build-base
 
-RUN apt update -y \
+RUN apt update \
     && apt install -y --no-install-recommends \
         autoconf \
         automake \
@@ -64,7 +64,7 @@ RUN apt update -y \
 
 FROM build-base AS xorg-server
 
-RUN apt update -y \
+RUN apt update \
     && apt install -y --no-install-recommends \
         libdrm-dev \
         libegl-dev \
@@ -138,7 +138,7 @@ RUN wget -qO- "https://gitlab.freedesktop.org/xorg/xserver/-/archive/xorg-server
 
 FROM build-base AS xrdp
 
-RUN apt update -y \
+RUN apt update \
     && apt install -y --no-install-recommends \
         libdrm-dev \
         libepoxy-dev \
